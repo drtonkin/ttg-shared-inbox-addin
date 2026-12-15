@@ -12,9 +12,9 @@
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="Shared Inbox Notes" />
   <Description DefaultValue="Internal assignment and notes for Tom and Tiffany, shown alongside any email." />
-  <IconUrl DefaultValue="https://REPLACE-WITH-YOUR-HOSTING-URL/assets/icon-32.png" />
-  <HighResIconUrl DefaultValue="https://REPLACE-WITH-YOUR-HOSTING-URL/assets/icon-80.png" />
-  <SupportUrl DefaultValue="https://REPLACE-WITH-YOUR-HOSTING-URL/" />
+  <IconUrl DefaultValue="https://drtonkin.github.io/ttg-shared-inbox-addin/assets/icon-32.png" />
+  <HighResIconUrl DefaultValue="https://drtonkin.github.io/ttg-shared-inbox-addin/assets/icon-80.png" />
+  <SupportUrl DefaultValue="https://drtonkin.github.io/ttg-shared-inbox-addin/" />
 
   <Hosts>
     <Host Name="Mailbox" />
@@ -29,7 +29,7 @@
   <FormSettings>
     <Form xsi:type="ItemRead">
       <DesktopSettings>
-        <SourceLocation DefaultValue="https://REPLACE-WITH-YOUR-HOSTING-URL/src/taskpane.html" />
+        <SourceLocation DefaultValue="https://drtonkin.github.io/ttg-shared-inbox-addin/src/taskpane.html" />
       </DesktopSettings>
     </Form>
   </FormSettings>
@@ -79,13 +79,13 @@
     </Hosts>
     <Resources>
       <bt:Images>
-        <bt:Image id="Icon.16x16" DefaultValue="https://REPLACE-WITH-YOUR-HOSTING-URL/assets/icon-16.png" />
-        <bt:Image id="Icon.32x32" DefaultValue="https://REPLACE-WITH-YOUR-HOSTING-URL/assets/icon-32.png" />
-        <bt:Image id="Icon.80x80" DefaultValue="https://REPLACE-WITH-YOUR-HOSTING-URL/assets/icon-80.png" />
+        <bt:Image id="Icon.16x16" DefaultValue="https://drtonkin.github.io/ttg-shared-inbox-addin/assets/icon-16.png" />
+        <bt:Image id="Icon.32x32" DefaultValue="https://drtonkin.github.io/ttg-shared-inbox-addin/assets/icon-32.png" />
+        <bt:Image id="Icon.80x80" DefaultValue="https://drtonkin.github.io/ttg-shared-inbox-addin/assets/icon-80.png" />
       </bt:Images>
       <bt:Urls>
-        <bt:Url id="Commands.Url" DefaultValue="https://REPLACE-WITH-YOUR-HOSTING-URL/src/taskpane.html" />
-        <bt:Url id="Taskpane.Url" DefaultValue="https://REPLACE-WITH-YOUR-HOSTING-URL/src/taskpane.html" />
+        <bt:Url id="Commands.Url" DefaultValue="https://drtonkin.github.io/ttg-shared-inbox-addin/src/taskpane.html" />
+        <bt:Url id="Taskpane.Url" DefaultValue="https://drtonkin.github.io/ttg-shared-inbox-addin/src/taskpane.html" />
       </bt:Urls>
       <bt:ShortStrings>
         <bt:String id="SharedInboxNotes.GroupLabel" DefaultValue="Shared Notes" />
