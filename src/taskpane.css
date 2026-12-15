@@ -1,0 +1,71 @@
+body {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 14px;
+  margin: 0;
+  padding: 12px;
+  color: #1b1b1b;
+}
+
+.hidden {
+  display: none;
+}
+
+.subject {
+  font-weight: 600;
+  margin-bottom: 10px;
+  word-break: break-word;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+select,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px;
+  font-size: 14px;
+}
+
+#notesList {
+  margin-top: 10px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.note {
+  background: #f3f2f1;
+  border-radius: 4px;
+  padding: 6px 8px;
+  margin-bottom: 6px;
+}
+
+.note .meta {
+  font-size: 11px;
+  color: #666;
+  margin-bottom: 2px;
+}
+
+button {
+  margin-top: 10px;
+  margin-right: 6px;
+  padding: 6px 14px;
+  background: #2b579a;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1f4a85;
+}
+
+#savedAt {
+  font-size: 11px;
+  color: #666;
+}

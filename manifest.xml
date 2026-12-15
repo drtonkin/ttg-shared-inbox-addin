@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp
+    xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+    xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
+    xsi:type="MailApp">
+
+  <Id>a6f3c2d1-7b4e-4f2a-9c1d-5e8f0a1b2c3d</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>The Tonkin Group</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Shared Inbox Notes" />
+  <Description DefaultValue="Internal assignment and notes for Tom and Tiffany, shown alongside any email." />
+  <IconUrl DefaultValue="https://REPLACE-WITH-YOUR-HOSTING-URL/assets/icon-32.png" />
+  <HighResIconUrl DefaultValue="https://REPLACE-WITH-YOUR-HOSTING-URL/assets/icon-80.png" />
+  <SupportUrl DefaultValue="https://REPLACE-WITH-YOUR-HOSTING-URL/" />
+
+  <Hosts>
+    <Host Name="Mailbox" />
+  </Hosts>
+
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.5" />
+    </Sets>
+  </Requirements>
+
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://REPLACE-WITH-YOUR-HOSTING-URL/src/taskpane.html" />
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+
+  <Permissions>ReadWriteItem</Permissions>
+
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Read" />
+  </Rule>
+
+  <DisableEntityHighlighting>false</DisableEntityHighlighting>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Requirements>
+      <bt:Sets DefaultMinVersion="1.5">
+        <bt:Set Name="Mailbox" />
+      </bt:Sets>
+    </Requirements>
+    <Hosts>
+      <Host xsi:type="MailHost">
+        <DesktopFormFactor>
+          <FunctionFile resid="Commands.Url" />
+          <ExtensionPoint xsi:type="MessageReadCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="SharedInboxNotes.Group">
+                <Label resid="SharedInboxNotes.GroupLabel" />
+                <Control xsi:type="Button" id="SharedInboxNotes.TaskpaneButton">
+                  <Label resid="SharedInboxNotes.TaskpaneButton.Label" />
+                  <Supertip>
+                    <Title resid="SharedInboxNotes.TaskpaneButton.Label" />
+                    <Description resid="SharedInboxNotes.TaskpaneButton.Tooltip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16x16" />
+                    <bt:Image size="32" resid="Icon.32x32" />
+                    <bt:Image size="80" resid="Icon.80x80" />
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <SourceLocation resid="Taskpane.Url" />
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16x16" DefaultValue="https://REPLACE-WITH-YOUR-HOSTING-URL/assets/icon-16.png" />
+        <bt:Image id="Icon.32x32" DefaultValue="https://REPLACE-WITH-YOUR-HOSTING-URL/assets/icon-32.png" />
+        <bt:Image id="Icon.80x80" DefaultValue="https://REPLACE-WITH-YOUR-HOSTING-URL/assets/icon-80.png" />
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Commands.Url" DefaultValue="https://REPLACE-WITH-YOUR-HOSTING-URL/src/taskpane.html" />
+        <bt:Url id="Taskpane.Url" DefaultValue="https://REPLACE-WITH-YOUR-HOSTING-URL/src/taskpane.html" />
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="SharedInboxNotes.GroupLabel" DefaultValue="Shared Notes" />
+        <bt:String id="SharedInboxNotes.TaskpaneButton.Label" DefaultValue="Notes" />
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="SharedInboxNotes.TaskpaneButton.Tooltip" DefaultValue="Open internal assignment and notes for this email" />
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
