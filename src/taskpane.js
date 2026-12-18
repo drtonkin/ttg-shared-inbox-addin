@@ -18,6 +18,12 @@ Office.onReady(() => {
       authority: `https://login.microsoftonline.com/${APP_CONFIG.tenantId}`,
       redirectUri: window.location.origin + window.location.pathname,
     },
+    cache: {
+      // Outlook tears down and reloads the task pane on every email switch;
+      // sessionStorage wouldn't survive that, so sign-in would be lost each time.
+      cacheLocation: "localStorage",
+      storeAuthStateInCookie: false,
+    },
   });
 
   const accounts = msalInstance.getAllAccounts();
