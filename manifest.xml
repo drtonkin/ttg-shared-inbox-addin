@@ -13,7 +13,7 @@
   <DisplayName DefaultValue="Shared Inbox Notes" />
   <Description DefaultValue="Internal assignment and notes for Tom and Tiffany, shown alongside any email." />
   <IconUrl DefaultValue="https://drtonkin.github.io/ttg-shared-inbox-addin/assets/icon-32.png" />
-  <HighResIconUrl DefaultValue="https://drtonkin.github.io/ttg-shared-inbox-addin/assets/icon-80.png" />
+  <HighResolutionIconUrl DefaultValue="https://drtonkin.github.io/ttg-shared-inbox-addin/assets/icon-80.png" />
   <SupportUrl DefaultValue="https://drtonkin.github.io/ttg-shared-inbox-addin/" />
 
   <Hosts>
@@ -30,6 +30,7 @@
     <Form xsi:type="ItemRead">
       <DesktopSettings>
         <SourceLocation DefaultValue="https://drtonkin.github.io/ttg-shared-inbox-addin/src/taskpane.html" />
+        <RequestedHeight>250</RequestedHeight>
       </DesktopSettings>
     </Form>
   </FormSettings>
@@ -42,7 +43,7 @@
 
   <DisableEntityHighlighting>false</DisableEntityHighlighting>
 
-  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.0" xsi:type="VersionOverridesV1_0">
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
     <Requirements>
       <bt:Sets DefaultMinVersion="1.5">
         <bt:Set Name="Mailbox" />
@@ -54,13 +55,13 @@
           <FunctionFile resid="Commands.Url" />
           <ExtensionPoint xsi:type="MessageReadCommandSurface">
             <OfficeTab id="TabDefault">
-              <Group id="SharedInboxNotes.Group">
-                <Label resid="SharedInboxNotes.GroupLabel" />
-                <Control xsi:type="Button" id="SharedInboxNotes.TaskpaneButton">
-                  <Label resid="SharedInboxNotes.TaskpaneButton.Label" />
+              <Group id="NotesGroup">
+                <Label resid="Group.Label" />
+                <Control xsi:type="Button" id="NotesButton">
+                  <Label resid="Btn.Label" />
                   <Supertip>
-                    <Title resid="SharedInboxNotes.TaskpaneButton.Label" />
-                    <Description resid="SharedInboxNotes.TaskpaneButton.Tooltip" />
+                    <Title resid="Btn.Label" />
+                    <Description resid="Btn.Tooltip" />
                   </Supertip>
                   <Icon>
                     <bt:Image size="16" resid="Icon.16x16" />
@@ -88,11 +89,11 @@
         <bt:Url id="Taskpane.Url" DefaultValue="https://drtonkin.github.io/ttg-shared-inbox-addin/src/taskpane.html" />
       </bt:Urls>
       <bt:ShortStrings>
-        <bt:String id="SharedInboxNotes.GroupLabel" DefaultValue="Shared Notes" />
-        <bt:String id="SharedInboxNotes.TaskpaneButton.Label" DefaultValue="Notes" />
+        <bt:String id="Group.Label" DefaultValue="Shared Notes" />
+        <bt:String id="Btn.Label" DefaultValue="Notes" />
       </bt:ShortStrings>
       <bt:LongStrings>
-        <bt:String id="SharedInboxNotes.TaskpaneButton.Tooltip" DefaultValue="Open internal assignment and notes for this email" />
+        <bt:String id="Btn.Tooltip" DefaultValue="Open internal assignment and notes for this email" />
       </bt:LongStrings>
     </Resources>
   </VersionOverrides>
