@@ -14,36 +14,21 @@
     <p id="status">Loading…</p>
 
     <div id="signedOut" class="hidden">
-      <p>Sign in once to connect this panel to your shared notes file.</p>
+      <p>Sign in once to connect this panel to your shared chat.</p>
       <button id="signInBtn">Sign in</button>
     </div>
 
     <div id="signedIn" class="hidden">
       <div class="subject" id="subjectLine"></div>
 
-      <label for="assignedTo">Assigned to</label>
-      <select id="assignedTo">
-        <option value="">Unassigned</option>
-        <option value="Tom">Tom</option>
-        <option value="Tiffany">Tiffany</option>
-      </select>
+      <div id="chatList"></div>
 
-      <label for="status2">Status</label>
-      <select id="status2">
-        <option value="New">New</option>
-        <option value="In Progress">In Progress</option>
-        <option value="Waiting">Waiting</option>
-        <option value="Done">Done</option>
-      </select>
+      <div id="composer">
+        <textarea id="newMessage" rows="2" placeholder="Message about this email…"></textarea>
+        <button id="sendBtn">Send</button>
+      </div>
 
-      <div id="notesList"></div>
-
-      <textarea id="newNote" rows="3" placeholder="Add an internal note…"></textarea>
-      <button id="addNoteBtn">Add note</button>
-
-      <hr />
-      <button id="saveBtn">Save</button>
-      <button id="refreshBtn">Refresh</button>
+      <button id="refreshBtn" class="secondary">Refresh</button>
       <p id="savedAt"></p>
     </div>
   </div>

@@ -5,7 +5,7 @@ let msalInstance;
 let account;
 let conversationId;
 let currentSubject;
-let allNotes = {}; // { [conversationId]: { subject, assignedTo, status, notes: [{author, text, ts}] } }
+let allThreads = {}; // { [conversationId]: { subject, messages: [{author, authorName, text, ts}] } }
 
 Office.onReady(() => {
   conversationId = Office.context.mailbox.item.conversationId;
@@ -24,15 +24,20 @@ Office.onReady(() => {
   if (accounts.length > 0) {
     account = accounts[0];
     showSignedIn();
-    loadNotes();
+    loadThreads();
   } else {
     showSignedOut();
   }
 
   document.getElementById("signInBtn").addEventListener("click", signIn);
-  document.getElementById("addNoteBtn").addEventListener("click", addNote);
-  document.getElementById("saveBtn").addEventListener("click", saveNotes);
-  document.getElementById("refreshBtn").addEventListener("click", loadNotes);
+  document.getElementById("sendBtn").addEventListener("click", sendMessage);
+  document.getElementById("refreshBtn").addEventListener("click", loadThreads);
+  document.getElementById("newMessage").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
 });
 
 function showSignedOut() {
@@ -52,7 +57,7 @@ async function signIn() {
     const result = await msalInstance.loginPopup({ scopes: GRAPH_SCOPES });
     account = result.account;
     showSignedIn();
-    await loadNotes();
+    await loadThreads();
   } catch (err) {
     setStatus("Sign-in failed: " + err.message);
   }
@@ -72,7 +77,7 @@ function graphFileUrl() {
   return `https://graph.microsoft.com/v1.0/sites/${APP_CONFIG.siteId}/drive/root:/${APP_CONFIG.filePath}:/content`;
 }
 
-async function loadNotes() {
+async function loadThreads() {
   setStatus("Loading…");
   try {
     const token = await getToken();
@@ -81,60 +86,61 @@ async function loadNotes() {
     });
 
     if (resp.status === 404) {
-      allNotes = {};
+      allThreads = {};
     } else if (resp.ok) {
-      allNotes = await resp.json();
+      allThreads = await resp.json();
     } else {
       throw new Error(`Graph returned ${resp.status}`);
     }
-    renderThread();
+    renderChat();
     setStatus("");
   } catch (err) {
-    setStatus("Couldn't load notes: " + err.message);
+    setStatus("Couldn't load: " + err.message);
   }
 }
 
-function renderThread() {
-  const thread = allNotes[conversationId] || { subject: currentSubject, assignedTo: "", status: "New", notes: [] };
-  document.getElementById("assignedTo").value = thread.assignedTo || "";
-  document.getElementById("status2").value = thread.status || "New";
-
-  const list = document.getElementById("notesList");
-  list.innerHTML = "";
-  (thread.notes || []).forEach((n) => {
-    const div = document.createElement("div");
-    div.className = "note";
-    const when = new Date(n.ts).toLocaleString();
-    div.innerHTML = `<div class="meta">${escapeHtml(n.author)} — ${when}</div>${escapeHtml(n.text)}`;
-    list.appendChild(div);
-  });
+function currentThread() {
+  return allThreads[conversationId] || { subject: currentSubject, messages: [] };
 }
 
-function addNote() {
-  const textarea = document.getElementById("newNote");
+function renderChat() {
+  const thread = currentThread();
+  const me = account && account.username;
+
+  const list = document.getElementById("chatList");
+  list.innerHTML = "";
+  (thread.messages || []).forEach((m) => {
+    const div = document.createElement("div");
+    div.className = "bubble " + (m.author === me ? "mine" : "theirs");
+    const when = new Date(m.ts).toLocaleString();
+    div.innerHTML = `<div class="meta">${escapeHtml(m.authorName || m.author)} — ${when}</div>${escapeHtml(m.text)}`;
+    list.appendChild(div);
+  });
+  list.scrollTop = list.scrollHeight;
+}
+
+async function sendMessage() {
+  const textarea = document.getElementById("newMessage");
   const text = textarea.value.trim();
   if (!text) return;
 
-  const thread = allNotes[conversationId] || { subject: currentSubject, assignedTo: "", status: "New", notes: [] };
-  thread.notes = thread.notes || [];
-  thread.notes.push({
+  const thread = currentThread();
+  thread.subject = currentSubject;
+  thread.messages = thread.messages || [];
+  thread.messages.push({
     author: account && account.username ? account.username : "unknown",
+    authorName: account && account.name ? account.name : "Unknown",
     text,
     ts: new Date().toISOString(),
   });
-  allNotes[conversationId] = thread;
+  allThreads[conversationId] = thread;
   textarea.value = "";
-  renderThread();
+  renderChat();
+  await saveThreads();
 }
 
-async function saveNotes() {
-  const thread = allNotes[conversationId] || { subject: currentSubject, notes: [] };
-  thread.subject = currentSubject;
-  thread.assignedTo = document.getElementById("assignedTo").value;
-  thread.status = document.getElementById("status2").value;
-  allNotes[conversationId] = thread;
-
-  setStatus("Saving…");
+async function saveThreads() {
+  setStatus("Sending…");
   try {
     const token = await getToken();
     const resp = await fetch(graphFileUrl(), {
@@ -143,13 +149,13 @@ async function saveNotes() {
         Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(allNotes, null, 2),
+      body: JSON.stringify(allThreads, null, 2),
     });
     if (!resp.ok) throw new Error(`Graph returned ${resp.status}`);
     setStatus("");
-    document.getElementById("savedAt").textContent = "Saved " + new Date().toLocaleTimeString();
+    document.getElementById("savedAt").textContent = "Last sent " + new Date().toLocaleTimeString();
   } catch (err) {
-    setStatus("Couldn't save: " + err.message);
+    setStatus("Couldn't send: " + err.message);
   }
 }
 
