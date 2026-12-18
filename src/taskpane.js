@@ -7,10 +7,23 @@ let conversationId;
 let currentSubject;
 let allThreads = {}; // { [conversationId]: { subject, messages: [{author, authorName, text, ts}] } }
 
-Office.onReady(() => {
+function loadCurrentItem() {
   conversationId = Office.context.mailbox.item.conversationId;
   currentSubject = Office.context.mailbox.item.subject || "(no subject)";
   document.getElementById("subjectLine").textContent = currentSubject;
+}
+
+Office.onReady(() => {
+  loadCurrentItem();
+
+  // When the pane is pinned, Outlook keeps it open across emails and fires
+  // ItemChanged instead of reloading the pane — swap in the new thread.
+  Office.context.mailbox.addHandlerAsync(Office.EventType.ItemChanged, () => {
+    loadCurrentItem();
+    if (account) {
+      loadThreads();
+    }
+  });
 
   msalInstance = new msal.PublicClientApplication({
     auth: {
