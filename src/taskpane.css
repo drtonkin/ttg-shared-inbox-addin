@@ -52,6 +52,32 @@ body {
   margin-bottom: 2px;
 }
 
+.unread-banner {
+  background: #fff4ce;
+  border-left: 3px solid #d29200;
+  padding: 4px 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4a3b00;
+  border-radius: 3px;
+}
+
+.bubble.unread {
+  background: #fff4ce;
+  box-shadow: 0 0 0 2px #d29200 inset;
+}
+
+.badge-new {
+  background: #d29200;
+  color: white;
+  border-radius: 8px;
+  padding: 0 6px;
+  font-size: 10px;
+  font-weight: 700;
+  margin-left: 6px;
+}
+
 #composer {
   display: flex;
   gap: 6px;

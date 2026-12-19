@@ -6,8 +6,8 @@
   <title>Shared Inbox Notes</title>
   <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js"></script>
-  <link rel="stylesheet" href="taskpane.css?v=3" />
-  <script src="config.js?v=3"></script>
+  <link rel="stylesheet" href="taskpane.css?v=4" />
+  <script src="config.js?v=4"></script>
 </head>
 <body>
   <div id="app">
@@ -20,6 +20,7 @@
 
     <div id="signedIn" class="hidden">
       <div class="subject" id="subjectLine"></div>
+      <div id="unreadBanner" class="unread-banner hidden"></div>
 
       <div id="chatList"></div>
 
@@ -32,6 +33,6 @@
       <p id="savedAt"></p>
     </div>
   </div>
-  <script src="taskpane.js?v=3"></script>
+  <script src="taskpane.js?v=4"></script>
 </body>
 </html>

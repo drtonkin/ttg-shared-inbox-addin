@@ -1,11 +1,33 @@
 /* global Office, msal, APP_CONFIG */
 
 const GRAPH_SCOPES = ["Sites.ReadWrite.All"];
+const LAST_READ_KEY = "sharedInboxLastRead";
 let msalInstance;
 let account;
 let conversationId;
 let currentSubject;
 let allThreads = {}; // { [conversationId]: { subject, messages: [{author, authorName, text, ts}] } }
+
+// Per-device "have I seen this thread's latest message" tracking, kept out of
+// the shared Graph file so marking something read never triggers a write
+// that could collide with someone else's in-flight message.
+function getLastReadMap() {
+  try {
+    return JSON.parse(localStorage.getItem(LAST_READ_KEY) || "{}");
+  } catch (err) {
+    return {};
+  }
+}
+
+function getLastRead(convId) {
+  return getLastReadMap()[convId] || null;
+}
+
+function setLastRead(convId, ts) {
+  const map = getLastReadMap();
+  map[convId] = ts;
+  localStorage.setItem(LAST_READ_KEY, JSON.stringify(map));
+}
 
 function loadCurrentItem() {
   conversationId = Office.context.mailbox.item.conversationId;
@@ -125,17 +147,39 @@ function currentThread() {
 function renderChat() {
   const thread = currentThread();
   const me = account && account.username;
+  const lastRead = getLastRead(conversationId);
 
   const list = document.getElementById("chatList");
   list.innerHTML = "";
+  let unreadCount = 0;
+  let latestTs = null;
+
   (thread.messages || []).forEach((m) => {
+    const isMine = m.author === me;
+    const isUnread = !isMine && (!lastRead || m.ts > lastRead);
+    if (isUnread) unreadCount++;
+    if (!latestTs || m.ts > latestTs) latestTs = m.ts;
+
     const div = document.createElement("div");
-    div.className = "bubble " + (m.author === me ? "mine" : "theirs");
+    div.className = "bubble " + (isMine ? "mine" : "theirs") + (isUnread ? " unread" : "");
     const when = new Date(m.ts).toLocaleString();
-    div.innerHTML = `<div class="meta">${escapeHtml(m.authorName || m.author)} — ${when}</div>${escapeHtml(m.text)}`;
+    const newBadge = isUnread ? '<span class="badge-new">NEW</span>' : "";
+    div.innerHTML = `<div class="meta">${escapeHtml(m.authorName || m.author)} — ${when}${newBadge}</div>${escapeHtml(m.text)}`;
     list.appendChild(div);
   });
   list.scrollTop = list.scrollHeight;
+
+  const banner = document.getElementById("unreadBanner");
+  if (unreadCount > 0) {
+    banner.textContent = unreadCount === 1 ? "1 new message" : `${unreadCount} new messages`;
+    banner.classList.remove("hidden");
+  } else {
+    banner.classList.add("hidden");
+  }
+
+  // Now that unread ones have been shown highlighted once, mark the thread
+  // caught-up so the same messages don't light up again next time it's opened.
+  if (latestTs) setLastRead(conversationId, latestTs);
 }
 
 async function sendMessage() {
